@@ -1,0 +1,51 @@
+id,nome,categoria,preco
+1,Arroz Branco Tipo 1,Alimentos,6.49
+2,Feijão Carioca,Alimentos,7.89
+3,Açúcar Cristal,Alimentos,4.29
+4,Café Torrado e Moído,Bebidas,14.9
+5,Leite Integral 1L,Bebidas,5.59
+6,Manteiga com Sal,Laticínios,9.99
+7,Queijo Mussarela,Laticínios,34.9
+8,Iogurte Natural,Laticínios,3.79
+9,Pão de Forma,Padaria,8.5
+10,Bolo de Chocolate,Padaria,17.9
+11,Macarrão Espaguete,Massas,5.29
+12,Farinha de Trigo,Massas,6.1
+13,Óleo de Soja,Mercearia,7.49
+14,Sal Refinado,Mercearia,2.99
+15,Detergente Líquido,Limpeza,3.25
+16,Amaciante de Roupas,Limpeza,8.9
+17,Desinfetante Floral,Limpeza,5.99
+18,Shampoo Anticaspa,Higiene,14.5
+19,Condicionador Nutritivo,Higiene,13.8
+20,Sabonete Neutro,Higiene,2.59
+21,Pasta de Dente,Higiene,4.75
+22,Escova de Dente,Higiene,6.2
+23,Papel Higiênico 12 un,Higiene,18.9
+24,Refrigerante Cola 2L,Bebidas,9.49
+25,Suco de Laranja 1L,Bebidas,6.99
+26,Biscoito Recheado,Snacks,3.99
+27,Chips de Batata,Snacks,7.25
+28,Chocolate ao Leite,Doces,8.9
+29,Balas Sortidas,Doces,4.1
+30,Sorvete de Creme 2L,Doces,29.9
+31,Arroz Integral 1kg,Alimentos,8.79
+32,Feijão Preto 1kg,Alimentos,8.4
+33,Macarrão Penne,Massas,6.2
+34,Farofa Pronta Tradicional,Alimentos,5.99
+35,Maionese Tradicional,Condimentos,7.49
+36,Ketchup Picante,Condimentos,8.1
+37,Mostarda Amarela,Condimentos,6.99
+38,Atum em Lata,Enlatados,9.5
+39,Milho Verde em Conserva,Enlatados,4.89
+40,Ervilha em Conserva,Enlatados,5.19
+41,Sabonete Líquido Corporal,Higiene,11.9
+42,Desodorante Aerossol,Higiene,13.49
+43,Creme Hidratante Corporal,Higiene,18.99
+44,Lustra Móveis,Limpeza,10.25
+45,Água Sanitária 2L,Limpeza,6.1
+46,Esponja de Cozinha 3 un,Limpeza,4.59
+47,Guardanapo de Papel 50 un,Mercearia,3.89
+48,Suco de Uva Integral 1L,Bebidas,12.9
+49,Cereal Matinal Chocolate,Alimentos,14.7
+50,Granola Tradicional,Alimentos,16.2

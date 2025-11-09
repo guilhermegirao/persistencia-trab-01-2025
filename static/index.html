@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerenciador de Produtos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      background: white;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+      text-align: left;
+    }
+
+    .preco-medio-container {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .control-buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .selected-tab {
+      background: #28a745 !important;
+    }
+
+    .selected-tab:hover {
+      background: #1e7e34 !important;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .actions {
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📦 Lista de Produtos</h1>
+
+  <div class="preco-medio-container">
+    <p>Preço médio: <span id="preco-medio">Carregando...</span></p>
+  </div>
+
+  <div class="control-buttons">
+    <button onclick="carregarProdutos()" data-option="todas">Todos os Produtos</button>
+    <button onclick="maiorPreco()" data-option="maior">Maior Preço</button>
+    <button onclick="menorPreco()" data-option="menor">Menor Preço</button>
+    <button onclick="acimaMedia()" data-option="acima">Acima / Igual à Média</button>
+    <button onclick="abaixoMedia()" data-option="abaixo">Abaixo da Média</button>
+  </div>
+
+  <!-- Form para criar/atualizar/deletar -->
+  <div>
+    <h3>Gerenciar Produto</h3>
+    <div class="form-row">
+      <label>ID</label>
+      <input id="input-id" type="number" placeholder="id" />
+      <label>Nome</label>
+      <input id="input-nome" type="text" placeholder="nome" />
+      <label>Categoria</label>
+      <input id="input-categoria" type="text" placeholder="categoria" />
+      <label>Preço</label>
+      <input id="input-preco" type="number" step="0.01" placeholder="preco" />
+    </div>
+
+    <div class="actions">
+      <button onclick="criarProduto()">Criar</button>
+      <button onclick="atualizarProduto()">Atualizar</button>
+      <button onclick="deletarProduto()">Deletar</button>
+    </div>
+  </div>
+
+  <table id="tabela-produtos">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Preço (R$)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const API = window.location.origin;
+
+    async function mediaPreco() {
+      const resp = await fetch(`${API}/produtos/preco-medio`);
+      const dados = await resp.json();
+      document.getElementById("preco-medio").innerText = `R$ ${Number(dados.average_price).toFixed(2)}`;
+    }
+
+    function atualizarBotoes(selectedTab) {
+      document.querySelectorAll(".control-buttons button").forEach((btn) => {
+        if (btn.getAttribute("data-option") === selectedTab) {
+          btn.classList.add("selected-tab");
+        } else {
+          btn.classList.remove("selected-tab");
+        }
+      });
+    }
+
+    function exibirTabela(lista) {
+      const tbody = document.querySelector("#tabela-produtos tbody");
+      tbody.innerHTML = "";
+      lista.forEach((prod) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${prod.id}</td>
+          <td>${prod.nome}</td>
+          <td>${prod.categoria}</td>
+          <td>${Number(prod.preco).toFixed(2)}</td>`;
+        tr.addEventListener("click", () => preencherFormulario(prod));
+        tbody.appendChild(tr);
+      });
+    }
+
+    function preencherFormulario(prod) {
+      document.getElementById("input-id").value = prod.id;
+      document.getElementById("input-nome").value = prod.nome;
+      document.getElementById("input-categoria").value = prod.categoria;
+      document.getElementById("input-preco").value = prod.preco;
+    }
+
+    async function carregarProdutos() {
+      const resp = await fetch(`${API}/produtos`);
+      exibirTabela(await resp.json());
+      atualizarBotoes("todas");
+    }
+
+    async function maiorPreco() {
+      const resp = await fetch(`${API}/produtos/maior-preco`);
+      exibirTabela([await resp.json()]);
+      atualizarBotoes("maior");
+    }
+
+    async function menorPreco() {
+      const resp = await fetch(`${API}/produtos/menor-preco`);
+      exibirTabela([await resp.json()]);
+      atualizarBotoes("menor");
+    }
+
+    async function acimaMedia() {
+      const resp = await fetch(`${API}/produtos/preco-acima-media`);
+      exibirTabela(await resp.json());
+      atualizarBotoes("acima");
+    }
+
+    async function abaixoMedia() {
+      const resp = await fetch(`${API}/produtos/preco-abaixo-media`);
+      exibirTabela(await resp.json());
+      atualizarBotoes("abaixo");
+    }
+
+    function lerFormulario() {
+      const id = Number(document.getElementById("input-id").value);
+      const nome = document.getElementById("input-nome").value.trim();
+      const categoria = document.getElementById("input-categoria").value.trim();
+      const preco = Number(document.getElementById("input-preco").value);
+      return { id, nome, categoria, preco };
+    }
+
+    async function criarProduto() {
+      const prod = lerFormulario();
+      if (!prod.id || !prod.nome) {
+        alert("Informe ao menos id e nome.");
+        return;
+      }
+      try {
+        const resp = await fetch(`${API}/produtos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(prod),
+        });
+        if (!resp.ok) {
+          const err = await resp.json();
+          alert("Erro: " + (err.detail || JSON.stringify(err)));
+          return;
+        }
+        alert("Criado com sucesso.");
+        await carregarProdutos();
+        mediaPreco();
+      } catch (e) {
+        alert("Erro na requisição: " + e);
+      }
+    }
+
+    async function atualizarProduto() {
+      const prod = lerFormulario();
+      if (!prod.id) {
+        alert("Informe o id para atualizar.");
+        return;
+      }
+      try {
+        const resp = await fetch(`${API}/produtos/${prod.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(prod),
+        });
+        if (!resp.ok) {
+          const err = await resp.json();
+          alert("Erro: " + (err.detail || JSON.stringify(err)));
+          return;
+        }
+        alert("Atualizado com sucesso.");
+        await carregarProdutos();
+        mediaPreco();
+      } catch (e) {
+        alert("Erro na requisição: " + e);
+      }
+    }
+
+    async function deletarProduto() {
+      const id = Number(document.getElementById("input-id").value);
+      if (!id) {
+        alert("Informe o id para deletar.");
+        return;
+      }
+      if (!confirm("Confirmar exclusão do produto id=" + id + "?")) return;
+      try {
+        const resp = await fetch(`${API}/produtos/${id}`, { method: "DELETE" });
+        if (!resp.ok) {
+          const err = await resp.json();
+          alert("Erro: " + (err.detail || JSON.stringify(err)));
+          return;
+        }
+        alert("Deletado com sucesso.");
+        await carregarProdutos();
+        mediaPreco();
+      } catch (e) {
+        alert("Erro na requisição: " + e);
+      }
+    }
+
+    carregarProdutos();
+    mediaPreco();
+  </script>
+</body>
+
+</html>

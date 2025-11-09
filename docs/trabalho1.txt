@@ -1,0 +1,21 @@
+Boa tarde.
+
+O primeiro trabalho será definido da seguinte forma, a partir da atividade 01:
+
+Persista os dados em um arquivo CSV;
+A quantidade de "registros" deve ultrapassar 30 registros;
+Use a funcionalidade de "lock" nos serviços onde o acesso concorrente pode causar inconsistência;
+
+Crie os serviços adcionais:
+O produto de maior preço e o nome do produto;
+O produto de menor preço e o nome do produto;
+A média de  preços;
+A lista dos produtos mais caros, que estão acima da média (ou igual);
+A lista dos produtos mais baratos, que estão abaixo da média;
+Crie um cliente para testar todos os serviços de forma separada.
+Opcional:
+Crie um cliente HTML onde você irá acessar os serviços usando JavaScript (fetch ou axios);
+Mostre os resultados na página.
+O trabalho será apresentado em dupla no dia 10/11 e 11/11 (a ordem das duplas ainda será sorteada).
+
+O trabalho deve estar todo no github.
